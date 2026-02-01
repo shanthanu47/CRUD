@@ -1,6 +1,6 @@
 
 import "./App.css";
-import AddUser from "./adduser/AddUser";
+import AddUser from "./adduser/Adduser";
 import User from "./getuser/User";
 import { RouterProvider, createBrowserRouter } from "react-router-dom";
 import Update from "./updateuser/Update";
