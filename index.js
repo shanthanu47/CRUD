@@ -1,28 +1,26 @@
 import express from "express";
-import dotenv from "dotenv";
 import mongoose from "mongoose";
 import bodyParser from "body-parser";
-import userRoute from "./server/routes/userRoute.js";
-
-dotenv.config();
+import dotenv from "dotenv";
+import route from "./server/routes/userRoute.js";
+import cors from "cors";
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-
 app.use(bodyParser.json());
+app.use(cors());
+dotenv.config();
 
-const MONGO_URI = process.env.MONGO_URI;
+const PORT = process.env.PORT || 7000;
+const MONGOURL = process.env.MONGO_URL;
 
 mongoose
-    .connect(MONGO_URI)
-    .then(() => {
-        console.log("Connected to MongoDB");
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        });
-    })
-    .catch((error) => {
-        console.log(error);
+  .connect(MONGOURL)
+  .then(() => {
+    console.log("DB connected successfully.");
+    app.listen(PORT, () => {
+      console.log(`Server is running on port :${PORT} `);
     });
+  })
+  .catch((error) => console.log(error));
 
-app.use("/api/users", userRoute);
+app.use("/api", route);
